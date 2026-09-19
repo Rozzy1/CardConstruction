@@ -1,4 +1,4 @@
-[gd_scene load_steps=5 format=3 uid="uid://lpyqwlbsh6sh"]
+[gd_scene format=3 uid="uid://lpyqwlbsh6sh"]
 
 [ext_resource type="Script" uid="uid://5rnnc7pfvnrn" path="res://Scripts/card.gd" id="1_3gpws"]
 [ext_resource type="Texture2D" uid="uid://ccso1wnkrgqi3" path="res://Assets/Deck.png" id="2_7co4k"]
@@ -7,19 +7,21 @@
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_oxyyf"]
 size = Vector2(178, 265)
 
-[node name="Card" type="Node2D"]
+[sub_resource type="ImageTexture" id="ImageTexture_brehn"]
+
+[node name="Card" type="Node2D" unique_id=942547004]
 script = ExtResource("1_3gpws")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1694388079]
 texture = ExtResource("2_7co4k")
 
-[node name="Area2D" type="Area2D" parent="."]
+[node name="Area2D" type="Area2D" parent="." unique_id=1448026323]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1061713012]
 position = Vector2(0, -0.5)
 shape = SubResource("RectangleShape2D_oxyyf")
 
-[node name="CardName" type="RichTextLabel" parent="."]
+[node name="CardName" type="RichTextLabel" parent="." unique_id=1616788902]
 offset_left = -85.0
 offset_top = -127.0
 offset_right = 90.0
@@ -30,7 +32,7 @@ theme = ExtResource("3_ik0yp")
 bbcode_enabled = true
 fit_content = true
 
-[node name="CardHealth" type="RichTextLabel" parent="."]
+[node name="CardHealth" type="RichTextLabel" parent="." unique_id=1735974410]
 offset_left = -30.4545
 offset_top = -155.0
 offset_right = 31.5455
@@ -38,14 +40,14 @@ offset_bottom = -132.0
 theme = ExtResource("3_ik0yp")
 bbcode_enabled = true
 
-[node name="Move1" type="Button" parent="."]
+[node name="Move1" type="Button" parent="." unique_id=1645811957]
 offset_left = -84.0
 offset_right = 84.0
 offset_bottom = 31.0
 theme = ExtResource("3_ik0yp")
 toggle_mode = true
 
-[node name="Move2" type="Button" parent="."]
+[node name="Move2" type="Button" parent="." unique_id=735019359]
 offset_left = -84.0
 offset_top = 32.0
 offset_right = 84.0
@@ -53,7 +55,7 @@ offset_bottom = 63.0
 theme = ExtResource("3_ik0yp")
 toggle_mode = true
 
-[node name="Move3" type="Button" parent="."]
+[node name="Move3" type="Button" parent="." unique_id=625432684]
 offset_left = -84.0
 offset_top = 64.0
 offset_right = 84.0
@@ -61,12 +63,17 @@ offset_bottom = 95.0
 theme = ExtResource("3_ik0yp")
 toggle_mode = true
 
-[node name="Move4" type="Button" parent="."]
+[node name="Move4" type="Button" parent="." unique_id=197952995]
 offset_left = -84.091
 offset_top = 96.0
 offset_right = 83.909
 offset_bottom = 127.0
 theme = ExtResource("3_ik0yp")
+
+[node name="CardTexture" type="Sprite2D" parent="." unique_id=1128844472]
+position = Vector2(0, -47)
+scale = Vector2(0.17, 0.17)
+texture = SubResource("ImageTexture_brehn")
 
 [connection signal="mouse_entered" from="Area2D" to="." method="_on_area_2d_mouse_entered"]
 [connection signal="mouse_exited" from="Area2D" to="." method="_on_area_2d_mouse_exited"]

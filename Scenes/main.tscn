@@ -1,4 +1,4 @@
-[gd_scene load_steps=33 format=3 uid="uid://c38ohjln32010"]
+[gd_scene format=3 uid="uid://c38ohjln32010"]
 
 [ext_resource type="Script" uid="uid://ssfp07cha5m0" path="res://Scripts/CardManager.gd" id="1_8gbba"]
 [ext_resource type="PackedScene" uid="uid://epxifcblnehi" path="res://Scenes/card_slot.tscn" id="2_jjvhh"]
@@ -202,10 +202,14 @@ _data = {
 &"card_flip": SubResource("Animation_uy8ql")
 }
 
+[sub_resource type="ImageTexture" id="ImageTexture_nrxls"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_y6qmt"]
 shader = ExtResource("5_vgkyg")
 shader_parameter/blink_color = Color(1, 1, 1, 1)
 shader_parameter/blink_intensity = 0.0
+
+[sub_resource type="ImageTexture" id="ImageTexture_74n7r"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5ojef"]
 bg_color = Color(1, 1, 1, 1)
@@ -296,29 +300,29 @@ color = Color(0.6, 0, 0.6, 1)
 color_ramp = SubResource("GradientTexture1D_qc7f6")
 turbulence_noise_strength = 0.0
 
-[node name="BattleScene" type="Control"]
+[node name="BattleScene" type="Control" unique_id=2072452737]
 layout_mode = 3
 anchors_preset = 0
 
-[node name="Camera2D" type="Camera2D" parent="."]
+[node name="Camera2D" type="Camera2D" parent="." unique_id=664563218]
 position = Vector2(960, 540)
 zoom = Vector2(0.6, 0.6)
 
-[node name="CardManager" type="Node2D" parent="."]
+[node name="CardManager" type="Node2D" parent="." unique_id=1206955829]
 script = ExtResource("1_8gbba")
 
-[node name="FriendlyCardSlot" parent="." instance=ExtResource("2_jjvhh")]
+[node name="FriendlyCardSlot" parent="." unique_id=1365072825 instance=ExtResource("2_jjvhh")]
 position = Vector2(960, 675)
 friendlyslot = true
 
-[node name="PlayerHand" type="Node2D" parent="."]
+[node name="PlayerHand" type="Node2D" parent="." unique_id=899334588]
 script = ExtResource("3_kry3j")
 
-[node name="enemyCardSlot" parent="." instance=ExtResource("2_jjvhh")]
+[node name="enemyCardSlot" parent="." unique_id=335135984 instance=ExtResource("2_jjvhh")]
 position = Vector2(960, 409)
 script = ExtResource("4_dsx2y")
 
-[node name="FriendlyPlayedCard" type="Node2D" parent="."]
+[node name="FriendlyPlayedCard" type="Node2D" parent="." unique_id=594920151]
 material = SubResource("ShaderMaterial_osa1h")
 position = Vector2(360, 540)
 scale = Vector2(2.2, 2.2)
@@ -326,11 +330,11 @@ script = ExtResource("4_yewx8")
 isfriendlyslot = true
 cardflippingtime = 0.3
 
-[node name="Sprite2D" type="Sprite2D" parent="FriendlyPlayedCard"]
+[node name="Sprite2D" type="Sprite2D" parent="FriendlyPlayedCard" unique_id=237917240]
 use_parent_material = true
 texture = ExtResource("4_2e8su")
 
-[node name="CardName" type="RichTextLabel" parent="FriendlyPlayedCard"]
+[node name="CardName" type="RichTextLabel" parent="FriendlyPlayedCard" unique_id=1348209142]
 unique_name_in_owner = true
 visible = false
 offset_left = -85.0
@@ -343,7 +347,7 @@ theme = ExtResource("7_s6wcj")
 bbcode_enabled = true
 fit_content = true
 
-[node name="CardHealth" type="RichTextLabel" parent="FriendlyPlayedCard"]
+[node name="CardHealth" type="RichTextLabel" parent="FriendlyPlayedCard" unique_id=687901306]
 unique_name_in_owner = true
 visible = false
 offset_left = -30.4545
@@ -353,14 +357,14 @@ offset_bottom = -132.0
 theme = ExtResource("7_s6wcj")
 bbcode_enabled = true
 
-[node name="Move1" type="Button" parent="FriendlyPlayedCard"]
+[node name="Move1" type="Button" parent="FriendlyPlayedCard" unique_id=1941953014]
 visible = false
 offset_left = -84.0
 offset_right = 84.0
 offset_bottom = 31.0
 theme = ExtResource("7_s6wcj")
 
-[node name="Move2" type="Button" parent="FriendlyPlayedCard"]
+[node name="Move2" type="Button" parent="FriendlyPlayedCard" unique_id=994466659]
 visible = false
 offset_left = -84.0
 offset_top = 32.0
@@ -368,7 +372,7 @@ offset_right = 84.0
 offset_bottom = 63.0
 theme = ExtResource("7_s6wcj")
 
-[node name="Move3" type="Button" parent="FriendlyPlayedCard"]
+[node name="Move3" type="Button" parent="FriendlyPlayedCard" unique_id=1830236114]
 visible = false
 offset_left = -84.0
 offset_top = 64.0
@@ -376,7 +380,7 @@ offset_right = 84.0
 offset_bottom = 95.0
 theme = ExtResource("7_s6wcj")
 
-[node name="Move4" type="Button" parent="FriendlyPlayedCard"]
+[node name="Move4" type="Button" parent="FriendlyPlayedCard" unique_id=1756665189]
 visible = false
 offset_left = -84.091
 offset_top = 96.0
@@ -384,7 +388,7 @@ offset_right = 83.909
 offset_bottom = 127.0
 theme = ExtResource("7_s6wcj")
 
-[node name="DescriptionPanel" type="Panel" parent="FriendlyPlayedCard"]
+[node name="DescriptionPanel" type="Panel" parent="FriendlyPlayedCard" unique_id=1035848774]
 unique_name_in_owner = true
 visible = false
 offset_left = 91.0
@@ -392,7 +396,7 @@ offset_top = -132.0
 offset_right = 227.0
 offset_bottom = 129.0
 
-[node name="DescriptionText" type="RichTextLabel" parent="FriendlyPlayedCard/DescriptionPanel"]
+[node name="DescriptionText" type="RichTextLabel" parent="FriendlyPlayedCard/DescriptionPanel" unique_id=1505638945]
 unique_name_in_owner = true
 layout_mode = 0
 offset_top = 2.0
@@ -401,25 +405,28 @@ offset_bottom = 159.0
 theme = ExtResource("7_s6wcj")
 bbcode_enabled = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="FriendlyPlayedCard"]
-libraries = {
-&"": SubResource("AnimationLibrary_pl6ly")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="FriendlyPlayedCard" unique_id=1554270893]
+libraries/ = SubResource("AnimationLibrary_pl6ly")
 
-[node name="CardFlipTimer" type="Timer" parent="FriendlyPlayedCard"]
+[node name="CardFlipTimer" type="Timer" parent="FriendlyPlayedCard" unique_id=254779732]
 
-[node name="enemyPlayedCard" type="Node2D" parent="."]
+[node name="CardImage" type="Sprite2D" parent="FriendlyPlayedCard" unique_id=263201733]
+position = Vector2(0, -60)
+scale = Vector2(0.17, 0.17)
+texture = SubResource("ImageTexture_nrxls")
+
+[node name="enemyPlayedCard" type="Node2D" parent="." unique_id=1799206586]
 material = SubResource("ShaderMaterial_y6qmt")
 position = Vector2(1560, 540)
 scale = Vector2(2.2, 2.2)
 script = ExtResource("7_prkjm")
 cardflippingtime = 0.3
 
-[node name="Sprite2D" type="Sprite2D" parent="enemyPlayedCard"]
+[node name="Sprite2D" type="Sprite2D" parent="enemyPlayedCard" unique_id=2138635165]
 use_parent_material = true
 texture = ExtResource("4_2e8su")
 
-[node name="CardName" type="RichTextLabel" parent="enemyPlayedCard"]
+[node name="CardName" type="RichTextLabel" parent="enemyPlayedCard" unique_id=1638199748]
 visible = false
 offset_left = -85.0
 offset_top = -127.0
@@ -431,7 +438,7 @@ theme = ExtResource("7_s6wcj")
 bbcode_enabled = true
 fit_content = true
 
-[node name="CardHealth" type="RichTextLabel" parent="enemyPlayedCard"]
+[node name="CardHealth" type="RichTextLabel" parent="enemyPlayedCard" unique_id=56542499]
 visible = false
 offset_left = -30.4545
 offset_top = -155.0
@@ -440,7 +447,7 @@ offset_bottom = -132.0
 theme = ExtResource("7_s6wcj")
 bbcode_enabled = true
 
-[node name="Move1" type="Button" parent="enemyPlayedCard"]
+[node name="Move1" type="Button" parent="enemyPlayedCard" unique_id=392229815]
 visible = false
 offset_left = -84.0
 offset_right = 84.0
@@ -448,7 +455,7 @@ offset_bottom = 31.0
 theme = ExtResource("7_s6wcj")
 disabled = true
 
-[node name="Move2" type="Button" parent="enemyPlayedCard"]
+[node name="Move2" type="Button" parent="enemyPlayedCard" unique_id=20939862]
 visible = false
 offset_left = -84.0
 offset_top = 32.0
@@ -457,7 +464,7 @@ offset_bottom = 63.0
 theme = ExtResource("7_s6wcj")
 disabled = true
 
-[node name="Move3" type="Button" parent="enemyPlayedCard"]
+[node name="Move3" type="Button" parent="enemyPlayedCard" unique_id=390622725]
 visible = false
 offset_left = -84.0
 offset_top = 64.0
@@ -466,7 +473,7 @@ offset_bottom = 95.0
 theme = ExtResource("7_s6wcj")
 disabled = true
 
-[node name="Move4" type="Button" parent="enemyPlayedCard"]
+[node name="Move4" type="Button" parent="enemyPlayedCard" unique_id=1416525042]
 visible = false
 offset_left = -84.091
 offset_top = 96.0
@@ -475,14 +482,14 @@ offset_bottom = 127.0
 theme = ExtResource("7_s6wcj")
 disabled = true
 
-[node name="DescriptionPanel" type="Panel" parent="enemyPlayedCard"]
+[node name="DescriptionPanel" type="Panel" parent="enemyPlayedCard" unique_id=318731816]
 visible = false
 offset_left = -226.364
 offset_top = -131.818
 offset_right = -90.3636
 offset_bottom = 129.182
 
-[node name="DescriptionText" type="RichTextLabel" parent="enemyPlayedCard/DescriptionPanel"]
+[node name="DescriptionText" type="RichTextLabel" parent="enemyPlayedCard/DescriptionPanel" unique_id=389939806]
 layout_mode = 0
 offset_top = 2.0
 offset_right = 135.0
@@ -490,20 +497,23 @@ offset_bottom = 159.0
 theme = ExtResource("7_s6wcj")
 bbcode_enabled = true
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="enemyPlayedCard"]
-libraries = {
-&"": SubResource("AnimationLibrary_pl6ly")
-}
+[node name="AnimationPlayer" type="AnimationPlayer" parent="enemyPlayedCard" unique_id=1192495477]
+libraries/ = SubResource("AnimationLibrary_pl6ly")
 
-[node name="Timer" type="Timer" parent="enemyPlayedCard"]
+[node name="Timer" type="Timer" parent="enemyPlayedCard" unique_id=1490575831]
 
-[node name="enemyHand" type="Node2D" parent="."]
+[node name="CardImage" type="Sprite2D" parent="enemyPlayedCard" unique_id=310375354]
+position = Vector2(0, -60)
+scale = Vector2(0.17, 0.17)
+texture = SubResource("ImageTexture_74n7r")
+
+[node name="enemyHand" type="Node2D" parent="." unique_id=1064126477]
 script = ExtResource("6_6lkgs")
 
-[node name="BattleManager" type="Node" parent="."]
+[node name="BattleManager" type="Node" parent="." unique_id=212347611]
 script = ExtResource("7_bb5ge")
 
-[node name="BattleTextDisplay" type="Panel" parent="BattleManager"]
+[node name="BattleTextDisplay" type="Panel" parent="BattleManager" unique_id=296496860]
 visible = false
 z_index = 4096
 offset_left = 148.0
@@ -512,7 +522,7 @@ offset_right = 1769.0
 offset_bottom = 1061.0
 theme = SubResource("Theme_8oith")
 
-[node name="RichTextLabel" type="RichTextLabel" parent="BattleManager/BattleTextDisplay"]
+[node name="RichTextLabel" type="RichTextLabel" parent="BattleManager/BattleTextDisplay" unique_id=174649013]
 layout_mode = 0
 offset_left = 101.0
 offset_top = -3.0
@@ -521,13 +531,13 @@ offset_bottom = 197.0
 theme = SubResource("Theme_u8xhf")
 bbcode_enabled = true
 
-[node name="enemyDecisionMaker" type="Node" parent="BattleManager"]
+[node name="enemyDecisionMaker" type="Node" parent="BattleManager" unique_id=670971119]
 script = ExtResource("13_fdnlq")
 
-[node name="CardDisplayManager" type="Node" parent="BattleManager"]
+[node name="CardDisplayManager" type="Node" parent="BattleManager" unique_id=342191619]
 script = ExtResource("14_jkdf5")
 
-[node name="Heal Animation" type="GPUParticles2D" parent="."]
+[node name="Heal Animation" type="GPUParticles2D" parent="." unique_id=1399845751]
 z_index = 10
 emitting = false
 amount = 48
@@ -536,7 +546,7 @@ one_shot = true
 explosiveness = 0.95
 process_material = SubResource("ParticleProcessMaterial_agcth")
 
-[node name="Poison Animation" type="GPUParticles2D" parent="."]
+[node name="Poison Animation" type="GPUParticles2D" parent="." unique_id=940985361]
 z_index = 1
 emitting = false
 amount = 40

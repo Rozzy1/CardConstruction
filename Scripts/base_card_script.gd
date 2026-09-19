@@ -5,6 +5,7 @@ class_name base_card
 @export var Max_Health : int
 @export var combat_actions : Array[base_move]
 @export var debuffs : Array[debuff]
+@export var cardtexture : Image
 var current_health : int
 var card_total_cost : int
 

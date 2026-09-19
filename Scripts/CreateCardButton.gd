@@ -27,7 +27,6 @@ func check_if_valid(card_cost,card_moves):
 	if cardbeingcreated.card_name == "":
 		error_text.text = "[color=red]Give your card a name!"
 
-
 func _on_pressed():
 	if Globals.player_hand.size() >= 6:
 		error_text.text = "[color=red]You have the maximum amount of cards for a deck!"
@@ -37,5 +36,6 @@ func _on_pressed():
 		newcard.card_name = cardbeingcreated.card_name
 		newcard.Max_Health = cardbeingcreated.card_health
 		newcard.combat_actions = cardbeingcreated.moves_array
+		newcard.cardtexture = cardbeingcreated.cardimage
 		Globals.player_hand.append(newcard)
 		get_tree().change_scene_to_file("res://Scenes/main.tscn")

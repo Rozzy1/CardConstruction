@@ -10,6 +10,7 @@ signal end_player_turn
 @onready var animation_player = $AnimationPlayer
 @onready var card_flip_timer = $CardFlipTimer
 @onready var friendlycardslot = $"../FriendlyCardSlot"
+@onready var card_texture = $CardImage
 var current_player_moves : Array = []
 var physical_card
 var Card_name : String
@@ -45,6 +46,8 @@ func update_card_visuals(card):
 			current_player_moves.append(card.card_info.combat_actions[i])
 			var move = get_node("Move"+str(i+1))
 			move.text = current_player_moves[i].Name
+	if card.card_info.cardtexture:
+		card_texture.texture = ImageTexture.create_from_image(card.card_info.cardtexture)
 
 func flip_card_animation(direction):
 	if direction == "forward":
@@ -111,6 +114,7 @@ func remove_card_data():
 	for i in 4:
 		var move = get_node("Move"+str(i+1))
 		move.text = ""
+		card_texture.texture = null
 
 func start_player_turn():
 	for i in 4:

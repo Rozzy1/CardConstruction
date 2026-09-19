@@ -4,6 +4,7 @@ signal hovered_off
 signal card_died
 @onready var card_name_label = $CardName
 @onready var card_health_label = $CardHealth
+@onready var card_texture = $CardTexture
 @export var card_info : base_card
 
 var in_card_slot : Node2D
@@ -43,6 +44,7 @@ func update_card_visuals():
 			move.text = card_info.combat_actions[i-1].Name
 		else:
 			move.text = ""
+	card_texture.texture = ImageTexture.create_from_image(card_info.cardtexture)
 
 func remove_card():
 	card_died.emit()

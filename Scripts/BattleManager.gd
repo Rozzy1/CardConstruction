@@ -251,6 +251,7 @@ func handle_fainting(display_name: String,physical_card : Node2D):
 func deal_with_fainted_card(physical_card):
 	if physical_card.in_card_slot.friendlyslot == true:
 		playerdiedthisturn = true
+		queue_battle_event("",[func():player_lost()],0.0)
 	if enemy_hand.enemy_hand.size() > 0:
 		var next_card_sent_out = enemy_hand.enemy_hand[0]
 		queue_battle_event("",[
