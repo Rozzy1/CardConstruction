@@ -1,0 +1,50 @@
+[gd_scene format=3 uid="uid://dojtegm1jijud"]
+
+[sub_resource type="Gradient" id="Gradient_jkdf5"]
+interpolation_color_space = 2
+offsets = PackedFloat32Array(0.14285715, 0.2857143, 0.42857143, 0.5714286, 0.71428573, 0.85714287, 1)
+colors = PackedColorArray(0.98, 0, 0.016333085, 1, 1, 0.64705884, 0, 1, 1, 1, 0, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0.29411766, 0, 0.50980395, 1, 1, 0.7529412, 0.79607844, 1)
+metadata/_snap_enabled = true
+metadata/_snap_count = 7
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_lmbfx"]
+gradient = SubResource("Gradient_jkdf5")
+
+[sub_resource type="Curve" id="Curve_y81hl"]
+_limits = [-100.0, 100.0, 0.0, 1.0]
+_data = [Vector2(0.0338983, 0), 0.0, 0.0, 0, 0, Vector2(0.23728815, 100), 0.0, 0.0, 0, 0, Vector2(0.5127119, -100), 0.0, 0.0, 0, 0, Vector2(0.7372881, 100), 0.0, 0.0, 0, 0, Vector2(1, -82.30089), 0.0, 0.0, 0, 0]
+point_count = 5
+
+[sub_resource type="CurveXYZTexture" id="CurveXYZTexture_ged3g"]
+curve_y = SubResource("Curve_y81hl")
+
+[sub_resource type="Curve" id="Curve_4mtrj"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_xmgqy"]
+curve = SubResource("Curve_4mtrj")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_74n7r"]
+particle_flag_disable_z = true
+spread = 0.0
+directional_velocity_min = 1.0
+directional_velocity_max = 1.0
+directional_velocity_curve = SubResource("CurveXYZTexture_ged3g")
+gravity = Vector3(0, 0, 0)
+radial_accel_min = -2.2351742e-06
+radial_accel_max = -2.2351742e-06
+use_scale_3d = true
+scale_3d_min = Vector3(360, 530, 300)
+scale_3d_max = Vector3(360, 530, 300)
+scale_min = 528.0
+scale_max = 528.62
+color_ramp = SubResource("GradientTexture1D_lmbfx")
+emission_curve = SubResource("CurveTexture_xmgqy")
+hue_variation_min = -2.2351742e-08
+hue_variation_max = -2.2351742e-08
+
+[node name="BarrageTrail" type="GPUParticles2D" unique_id=1181942832]
+amount = 128
+lifetime = 2.5
+process_material = SubResource("ParticleProcessMaterial_74n7r")

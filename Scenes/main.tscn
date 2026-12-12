@@ -6,7 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://ccso1wnkrgqi3" path="res://Assets/Deck.png" id="4_2e8su"]
 [ext_resource type="Script" uid="uid://dkuhlkpm7a3mv" path="res://Scripts/enemy_card_slot.gd" id="4_dsx2y"]
 [ext_resource type="Script" uid="uid://jytluy56mh8c" path="res://Scripts/FriendlyPlayedCard.gd" id="4_yewx8"]
-[ext_resource type="Shader" uid="uid://y30wcrfxr75u" path="res://Scenes/CardHit.gdshader" id="5_vgkyg"]
+[ext_resource type="Shader" uid="uid://y30wcrfxr75u" path="res://Shaders/CardHit.gdshader" id="5_vgkyg"]
 [ext_resource type="Script" uid="uid://cqte7da2fv6cw" path="res://Scripts/enemy_hand.gd" id="6_6lkgs"]
 [ext_resource type="Script" uid="uid://b4p3824uqxg6g" path="res://Scripts/BattleManager.gd" id="7_bb5ge"]
 [ext_resource type="Script" uid="uid://qdyo3q4jykte" path="res://Scripts/EnemyPlayedCard.gd" id="7_prkjm"]
@@ -233,72 +233,6 @@ Panel/styles/panel = SubResource("StyleBoxFlat_5ojef")
 default_font = ExtResource("11_i60cs")
 RichTextLabel/colors/default_color = Color(0, 0, 0, 1)
 RichTextLabel/font_sizes/normal_font_size = 96
-
-[sub_resource type="Curve" id="Curve_fdnlq"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.848684, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 3
-
-[sub_resource type="CurveTexture" id="CurveTexture_jkdf5"]
-curve = SubResource("Curve_fdnlq")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_agcth"]
-particle_flag_disable_z = true
-emission_shape_offset = Vector3(0, -150, 0)
-emission_shape = 3
-emission_box_extents = Vector3(200, 0, 0)
-angle_min = -720.0
-angle_max = 720.0
-inherit_velocity_ratio = 1.0
-direction = Vector3(0, -1, -1)
-spread = 5.0
-initial_velocity_min = 800.0
-initial_velocity_max = 1000.0
-gravity = Vector3(0, 1800, 0)
-scale_min = 25.0
-scale_max = 25.0
-scale_curve = SubResource("CurveTexture_jkdf5")
-color = Color(0, 1, 0, 1)
-
-[sub_resource type="Gradient" id="Gradient_4a0eq"]
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
-metadata/_snap_enabled = true
-
-[sub_resource type="GradientTexture1D" id="GradientTexture1D_qc7f6"]
-gradient = SubResource("Gradient_4a0eq")
-
-[sub_resource type="Curve" id="Curve_lrvft"]
-_limits = [0.0, 200.0, 0.0, 1.0]
-_data = [Vector2(0, -2.19781), 0.0, 0.0, 0, 0, Vector2(0.987952, 200), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_trxg7"]
-curve = SubResource("Curve_lrvft")
-
-[sub_resource type="Curve" id="Curve_tfu2u"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
-point_count = 2
-
-[sub_resource type="CurveTexture" id="CurveTexture_qesm5"]
-curve = SubResource("Curve_tfu2u")
-
-[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_phqea"]
-particle_flag_disable_z = true
-emission_shape = 3
-emission_box_extents = Vector3(200, 300, 1)
-direction = Vector3(0, -1, 0)
-spread = 60.0
-initial_velocity_min = 40.0
-initial_velocity_max = 100.0
-angular_velocity_min = -100.0
-angular_velocity_max = 100.0
-gravity = Vector3(0, -98, 0)
-linear_accel_curve = SubResource("CurveTexture_trxg7")
-scale_min = 32.0
-scale_max = 32.0
-scale_curve = SubResource("CurveTexture_qesm5")
-color = Color(0.6, 0, 0.6, 1)
-color_ramp = SubResource("GradientTexture1D_qc7f6")
-turbulence_noise_strength = 0.0
 
 [node name="BattleScene" type="Control" unique_id=2072452737]
 layout_mode = 3
@@ -536,25 +470,6 @@ script = ExtResource("13_fdnlq")
 
 [node name="CardDisplayManager" type="Node" parent="BattleManager" unique_id=342191619]
 script = ExtResource("14_jkdf5")
-
-[node name="Heal Animation" type="GPUParticles2D" parent="." unique_id=1399845751]
-z_index = 10
-emitting = false
-amount = 48
-lifetime = 1.4
-one_shot = true
-explosiveness = 0.95
-process_material = SubResource("ParticleProcessMaterial_agcth")
-
-[node name="Poison Animation" type="GPUParticles2D" parent="." unique_id=940985361]
-z_index = 1
-emitting = false
-amount = 40
-lifetime = 2.0
-one_shot = true
-explosiveness = 0.8
-randomness = 0.2
-process_material = SubResource("ParticleProcessMaterial_phqea")
 
 [connection signal="mouse_entered" from="FriendlyPlayedCard/Move1" to="FriendlyPlayedCard" method="_on_move_1_mouse_entered"]
 [connection signal="mouse_exited" from="FriendlyPlayedCard/Move1" to="FriendlyPlayedCard" method="_on_move_1_mouse_exited"]

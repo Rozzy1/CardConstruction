@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bmeux7w2tsar7"]
+
+[sub_resource type="Curve" id="Curve_fdnlq"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.848684, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="CurveTexture" id="CurveTexture_jkdf5"]
+curve = SubResource("Curve_fdnlq")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_agcth"]
+particle_flag_disable_z = true
+emission_shape_offset = Vector3(0, -150, 0)
+emission_shape = 3
+emission_box_extents = Vector3(200, 0, 0)
+angle_min = -720.0
+angle_max = 720.0
+inherit_velocity_ratio = 1.0
+direction = Vector3(0, -1, -1)
+spread = 5.0
+initial_velocity_min = 800.0
+initial_velocity_max = 1000.0
+gravity = Vector3(0, 1800, 0)
+scale_min = 25.0
+scale_max = 25.0
+scale_curve = SubResource("CurveTexture_jkdf5")
+color = Color(0, 1, 0, 1)
+
+[node name="Heal Animation" type="GPUParticles2D" unique_id=668003939]
+z_index = 10
+emitting = false
+amount = 48
+lifetime = 1.4
+one_shot = true
+explosiveness = 0.95
+process_material = SubResource("ParticleProcessMaterial_agcth")

@@ -1,0 +1,301 @@
+[gd_scene format=3 uid="uid://by88orq1v4yu4"]
+
+[ext_resource type="Shader" uid="uid://y30wcrfxr75u" path="res://Shaders/CardHit.gdshader" id="1_0qg28"]
+[ext_resource type="Script" uid="uid://jytluy56mh8c" path="res://Scripts/FriendlyPlayedCard.gd" id="2_mlery"]
+[ext_resource type="Texture2D" uid="uid://ccso1wnkrgqi3" path="res://Assets/Deck.png" id="3_ws52b"]
+[ext_resource type="Theme" uid="uid://j2pw8ihd8q83" path="res://font.tres" id="4_sude1"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_mip64"]
+shader = ExtResource("1_0qg28")
+shader_parameter/blink_color = Color(1, 1, 1, 1)
+shader_parameter/blink_intensity = 0.0
+
+[sub_resource type="Animation" id="Animation_wax02"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(2.2, 2.2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CardName:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CardHealth:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Move1:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Move2:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Move3:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Move4:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_uy8ql"]
+resource_name = "card_flip"
+length = 0.2
+step = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(1.2, 1.2), Vector2(0, 1.2), Vector2(1.2, 1.2)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("CardName:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, true, false]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("CardHealth:visible")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, true, false]
+}
+tracks/3/type = "value"
+tracks/3/imported = false
+tracks/3/enabled = true
+tracks/3/path = NodePath("Move1:visible")
+tracks/3/interp = 1
+tracks/3/loop_wrap = true
+tracks/3/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, true, false]
+}
+tracks/4/type = "value"
+tracks/4/imported = false
+tracks/4/enabled = true
+tracks/4/path = NodePath("Move2:visible")
+tracks/4/interp = 1
+tracks/4/loop_wrap = true
+tracks/4/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, true, false]
+}
+tracks/5/type = "value"
+tracks/5/imported = false
+tracks/5/enabled = true
+tracks/5/path = NodePath("Move3:visible")
+tracks/5/interp = 1
+tracks/5/loop_wrap = true
+tracks/5/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, true, false]
+}
+tracks/6/type = "value"
+tracks/6/imported = false
+tracks/6/enabled = true
+tracks/6/path = NodePath("Move4:visible")
+tracks/6/interp = 1
+tracks/6/loop_wrap = true
+tracks/6/keys = {
+"times": PackedFloat32Array(0, 0.099, 0.1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 1,
+"values": [true, true, false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_gxunh"]
+_data = {
+&"RESET": SubResource("Animation_wax02"),
+&"card_flip": SubResource("Animation_uy8ql")
+}
+
+[sub_resource type="ImageTexture" id="ImageTexture_tmcu5"]
+
+[node name="FriendlyPlayedCard1" type="Node2D" unique_id=1548418878]
+material = SubResource("ShaderMaterial_mip64")
+scale = Vector2(2.2, 2.2)
+script = ExtResource("2_mlery")
+isfriendlyslot = true
+cardflippingtime = 0.3
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1675706049]
+use_parent_material = true
+texture = ExtResource("3_ws52b")
+
+[node name="CardName" type="RichTextLabel" parent="." unique_id=417107731]
+unique_name_in_owner = true
+visible = false
+offset_left = -85.0
+offset_top = -127.0
+offset_right = 90.0
+offset_bottom = -58.0
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("4_sude1")
+bbcode_enabled = true
+fit_content = true
+
+[node name="CardHealth" type="RichTextLabel" parent="." unique_id=402171749]
+unique_name_in_owner = true
+visible = false
+offset_left = -30.4545
+offset_top = -155.0
+offset_right = 31.5455
+offset_bottom = -132.0
+theme = ExtResource("4_sude1")
+bbcode_enabled = true
+
+[node name="Move1" type="Button" parent="." unique_id=593332419]
+visible = false
+offset_left = -84.0
+offset_right = 84.0
+offset_bottom = 31.0
+theme = ExtResource("4_sude1")
+
+[node name="Move2" type="Button" parent="." unique_id=1534490013]
+visible = false
+offset_left = -84.0
+offset_top = 32.0
+offset_right = 84.0
+offset_bottom = 63.0
+theme = ExtResource("4_sude1")
+
+[node name="Move3" type="Button" parent="." unique_id=1270962520]
+visible = false
+offset_left = -84.0
+offset_top = 64.0
+offset_right = 84.0
+offset_bottom = 95.0
+theme = ExtResource("4_sude1")
+
+[node name="Move4" type="Button" parent="." unique_id=663959308]
+visible = false
+offset_left = -84.091
+offset_top = 96.0
+offset_right = 83.909
+offset_bottom = 127.0
+theme = ExtResource("4_sude1")
+
+[node name="DescriptionPanel" type="Panel" parent="." unique_id=1853483960]
+unique_name_in_owner = true
+visible = false
+offset_left = -85.83328
+offset_top = -400.8333
+offset_right = 87.50003
+offset_bottom = -139.83331
+
+[node name="DescriptionText" type="RichTextLabel" parent="DescriptionPanel" unique_id=224770049]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 0.833313
+offset_top = 2.0
+offset_right = 170.83331
+offset_bottom = 159.0
+theme = ExtResource("4_sude1")
+bbcode_enabled = true
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1719334730]
+libraries/ = SubResource("AnimationLibrary_gxunh")
+
+[node name="CardFlipTimer" type="Timer" parent="." unique_id=1730022152]
+
+[node name="CardImage" type="Sprite2D" parent="." unique_id=410136010]
+position = Vector2(0, -60)
+scale = Vector2(0.17, 0.17)
+texture = SubResource("ImageTexture_tmcu5")
+
+[connection signal="mouse_entered" from="Move1" to="." method="_on_move_1_mouse_entered"]
+[connection signal="mouse_exited" from="Move1" to="." method="_on_move_1_mouse_exited"]
+[connection signal="pressed" from="Move1" to="." method="_on_move_1_pressed"]
+[connection signal="mouse_entered" from="Move2" to="." method="_on_move_2_mouse_entered"]
+[connection signal="mouse_exited" from="Move2" to="." method="_on_move_2_mouse_exited"]
+[connection signal="pressed" from="Move2" to="." method="_on_move_2_pressed"]
+[connection signal="mouse_entered" from="Move3" to="." method="_on_move_3_mouse_entered"]
+[connection signal="mouse_exited" from="Move3" to="." method="_on_move_3_mouse_exited"]
+[connection signal="pressed" from="Move3" to="." method="_on_move_3_pressed"]
+[connection signal="mouse_entered" from="Move4" to="." method="_on_move_4_mouse_entered"]
+[connection signal="mouse_exited" from="Move4" to="." method="_on_move_4_mouse_exited"]
+[connection signal="pressed" from="Move4" to="." method="_on_move_4_pressed"]

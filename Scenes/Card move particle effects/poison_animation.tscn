@@ -1,0 +1,52 @@
+[gd_scene format=3 uid="uid://p6jakoi2r2pa"]
+
+[sub_resource type="Gradient" id="Gradient_4a0eq"]
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 1)
+metadata/_snap_enabled = true
+
+[sub_resource type="GradientTexture1D" id="GradientTexture1D_qc7f6"]
+gradient = SubResource("Gradient_4a0eq")
+
+[sub_resource type="Curve" id="Curve_lrvft"]
+_limits = [0.0, 200.0, 0.0, 1.0]
+_data = [Vector2(0, -2.19781), 0.0, 0.0, 0, 0, Vector2(0.987952, 200), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_trxg7"]
+curve = SubResource("Curve_lrvft")
+
+[sub_resource type="Curve" id="Curve_tfu2u"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_qesm5"]
+curve = SubResource("Curve_tfu2u")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_phqea"]
+particle_flag_disable_z = true
+emission_shape = 3
+emission_box_extents = Vector3(200, 300, 1)
+direction = Vector3(0, -1, 0)
+spread = 60.0
+initial_velocity_min = 40.0
+initial_velocity_max = 100.0
+angular_velocity_min = -100.0
+angular_velocity_max = 100.0
+gravity = Vector3(0, -98, 0)
+linear_accel_curve = SubResource("CurveTexture_trxg7")
+scale_min = 32.0
+scale_max = 32.0
+scale_curve = SubResource("CurveTexture_qesm5")
+color = Color(0.6, 0, 0.6, 1)
+color_ramp = SubResource("GradientTexture1D_qc7f6")
+turbulence_noise_strength = 0.0
+
+[node name="Poison Animation" type="GPUParticles2D" unique_id=1403122905]
+z_index = 1
+emitting = false
+amount = 40
+lifetime = 2.0
+one_shot = true
+explosiveness = 0.8
+randomness = 0.2
+process_material = SubResource("ParticleProcessMaterial_phqea")

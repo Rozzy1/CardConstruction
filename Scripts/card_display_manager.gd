@@ -1,6 +1,7 @@
 extends Node
-@onready var healing_particles = $"../../Heal Animation"
-@onready var poison_particles = $"../../Poison Animation"
+@onready var healing_particles = preload("res://Scenes/Card move particle effects/heal_animation.tscn").instantiate()
+@onready var poison_particles = preload("res://Scenes/Card move particle effects/poison_animation.tscn").instantiate()
+@onready var barrage_particles = preload("res://Scenes/Card move particle effects/barrage_animation.tscn").instantiate()
 
 func handle_card_animation_rotation_and_movement(card_display : Node2D,rotate_amount : int,movement_amount : int):
 	var rotation_angle : int
@@ -37,17 +38,18 @@ func regular_attack_movement_tween(card_display : Node2D, movement_amount : int)
 	pass
 
 func apply_card_particle_effects(card_display: Node2D, particle_effect: String) -> void:
-	var emitter: GPUParticles2D = null
+	var emitter: GPUParticles2D
 	match particle_effect:
 		"healing": emitter = healing_particles
-		"poison":   emitter = poison_particles
-
+		"poison":  emitter = poison_particles
+		"barrage": emitter = barrage_particles
 	emitter.global_position = card_display.global_position
+	emitter.connect("finished",func():emitter.queue_free())
 	#actually no clue but i need to wait a frame before starting particle effects or itll sprinkle effects on both cards
 	await get_tree().create_timer(0).timeout
+	add_child(emitter)
 	emitter.restart()
 	emitter.emitting = true
-	print(emitter.global_position)
 
 
 func apply_card_blinking(card_display : Node2D, duration : float):

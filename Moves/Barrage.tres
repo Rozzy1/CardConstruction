@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="base_move" format=3 uid="uid://cy2lpitpgwemf"]
+
+[ext_resource type="Script" uid="uid://cqxcv8s08h4k8" path="res://Scripts/Base_Move_Script.gd" id="1_783nl"]
+
+[resource]
+script = ExtResource("1_783nl")
+unlocked = true
+move_cost = 100
+Name = "Barrage"
+Description = "Overwhelm your enemies with your might! though dealing damage to yourself"
+damage = 25
+damaging_move = true
+how_many_hits = 3
+recoil_damage = 25
+custom_animation = "barrage"
+metadata/_custom_type_script = "uid://cqxcv8s08h4k8"
